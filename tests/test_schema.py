@@ -14,7 +14,7 @@ from src.evalbeacon.store import LocalPayloadStore
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = str(ROOT / "datasets/support.jsonl")
-POLICY = str(ROOT / "configs/gate.json")
+POLICY = str(ROOT / "configs/gate.demo.json")
 SCHEMA = json.loads((ROOT / "schemas/report.schema.json").read_text())
 
 

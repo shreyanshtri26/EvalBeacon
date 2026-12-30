@@ -165,7 +165,7 @@ def test_replay_reproduces_without_live_tools_and_blocks_side_effects(tmp_path, 
 
 def test_cli_history_replay_and_store(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
-    pol = str(ROOT / "configs/gate.json")
+    pol = str(ROOT / "configs/gate.demo.json")
     assert main(["demo", "--dataset", DATA, "--policy", pol, "--store", "--keep", "2"]) == 1
     assert len(list((tmp_path / "results/history").glob("*.json"))) == 2
     assert any((tmp_path / "results/payloads").rglob("*.json"))

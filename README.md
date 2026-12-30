@@ -157,7 +157,7 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). The demo and the tes
 
 ```bash
 uv sync --extra dev --extra audit
-uv run pytest                                      # offline, no keys: 299 tests (1 skipped: real-S3, opt-in)
+uv run pytest                                      # offline, no keys: 300 tests (1 skipped: real-S3, opt-in)
 uv run ruff check . && uv run mypy                 # lint and types
 uv run evalbeacon demo --candidate candidate-bad   # degraded candidate  -> exit 1
 uv run evalbeacon demo --candidate candidate-good  # healthy candidate   -> exit 0
@@ -269,6 +269,8 @@ To evaluate your own agent, pass any `Callable[[dict], Output]` to `run_eval`.
 ## Gate policy
 
 `configs/gate.json` (unknown keys and negative or non-numeric values are rejected with exit 2):
+
+The offline demo uses `configs/gate.demo.json`, which differs only in its latency limit (5000%): the simulated agents answer in about 1 ms, where a 50% change is timer noise. Live runs and the web live check use `configs/gate.json`.
 
 | Key | Default | Meaning |
 |---|---|---|

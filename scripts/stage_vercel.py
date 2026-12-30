@@ -19,7 +19,8 @@ for src in ("src/evalbeacon", "src/exporters", "src/collectors", "src/audit"):
 shutil.copytree(root / "datasets", out / "datasets")
 shutil.copytree(root / "assets", out / "assets", ignore=shutil.ignore_patterns("source"))
 (out / "configs").mkdir()
-shutil.copy(root / "configs/gate.json", out / "configs/gate.json")
+for policy in ("gate.json", "gate.demo.json"):
+    shutil.copy(root / "configs" / policy, out / "configs" / policy)
 reports = root / "data/audit/reports"  # published audit reports (aggregate metadata only)
 if reports.exists():
     shutil.copytree(reports, out / "data/audit/reports")

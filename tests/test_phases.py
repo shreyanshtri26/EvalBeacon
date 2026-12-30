@@ -11,7 +11,7 @@ from src.evalbeacon.core import Case, Output, compare, load_dataset, run_eval, v
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = str(ROOT / "datasets/support.jsonl")
-POLICY = str(ROOT / "configs/gate.json")
+POLICY = str(ROOT / "configs/gate.demo.json")
 
 
 @pytest.mark.parametrize("bad", [{"max_regresions": 0}, {"min_cases": -1}, {"max_error_rate": "x"}, {"min_cases": True}])
@@ -128,7 +128,7 @@ def test_api_report_history_sample_and_redirect(tmp_path, monkeypatch):
     for f in ("support_extended.jsonl",):
         (tmp_path / "datasets" / f).write_text((ROOT / "datasets" / f).read_text())
     (tmp_path / "configs").mkdir()
-    (tmp_path / "configs/gate.json").write_text((ROOT / "configs/gate.json").read_text())
+    (tmp_path / "configs/gate.demo.json").write_text((ROOT / "configs/gate.demo.json").read_text())
     rows = c.get("/api/v1/eval/history").json()
     assert len(rows) == 3 and all(r["sample"] for r in rows) and {r["gate"] for r in rows} == {"pass", "fail"}
     assert c.get("/", follow_redirects=False).headers["location"] == "/ui"

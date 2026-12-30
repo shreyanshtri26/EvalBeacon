@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("demo")
     d.add_argument("--dataset", default="datasets/support.jsonl")
     d.add_argument("--candidate", default="candidate-bad", choices=["candidate-bad", "candidate-good", "candidate-flaky"])
-    d.add_argument("--policy", default="configs/gate.json")
+    d.add_argument("--policy", default="configs/gate.demo.json")
     lv = sub.add_parser("live", help="baseline vs candidate against a real provider (needs .env key)")
     lv.add_argument("--provider", required=True)
     lv.add_argument("--model")

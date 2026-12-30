@@ -10,7 +10,7 @@ from src.evalbeacon.cli import build_report
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
-DATA, POLICY = str(ROOT / "datasets/support.jsonl"), str(ROOT / "configs/gate.json")
+DATA, POLICY = str(ROOT / "datasets/support.jsonl"), str(ROOT / "configs/gate.demo.json")
 CLI = [PY, "-m", "src.evalbeacon.cli"]
 
 

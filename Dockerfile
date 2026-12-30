@@ -15,7 +15,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY datasets/ ./datasets/
 COPY assets/logo.png assets/logo-64.png ./assets/
-COPY configs/gate.json ./configs/gate.json
+COPY configs/gate.json configs/gate.demo.json ./configs/
 COPY pyproject.toml .
 
 # Non-root user for security

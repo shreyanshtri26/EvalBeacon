@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]  # works from any working directory (
 UI = Path(__file__).parent / "ui" / "index.html"
 DATASETS = {"core": str(ROOT / "datasets/support.jsonl"), "extended": str(ROOT / "datasets/support_extended.jsonl")}
 POLICY = str(ROOT / "configs/gate.json")
+DEMO_POLICY = str(ROOT / "configs/gate.demo.json")  # demo agents answer in ~1 ms, so relative latency is timer noise
 SCENARIOS = ("candidate-bad", "candidate-good", "candidate-flaky")
 
 
@@ -38,7 +39,7 @@ def report(candidate: str = Query("candidate-bad", pattern="^candidate-(bad|good
            dataset: str = Query("core", pattern="^(core|extended)$")):
     """Run the offline demo (deterministic, no provider key) and return baseline, candidate and gate."""
     try:
-        return build_report(DATASETS[dataset], candidate, POLICY)
+        return build_report(DATASETS[dataset], candidate, DEMO_POLICY)
     except (OSError, ValueError) as e:
         raise HTTPException(status_code=500, detail=str(e)) from e
 
@@ -51,7 +52,7 @@ def runs(limit: int = Query(20, ge=1, le=200)):
         return [{**r, "sample": False} for r in rows[:limit]]
     sample = []
     for scenario in SCENARIOS:  # mock data: the three demo scenarios against the extended dataset
-        rep = build_report(DATASETS["extended"], scenario, POLICY)
+        rep = build_report(DATASETS["extended"], scenario, DEMO_POLICY)
         sample.append(history.summarize(rep["candidate"]) | {"sample": True, "gate": rep["gate"]["decision"]})
     return sample[:limit]
 

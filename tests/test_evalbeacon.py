@@ -57,9 +57,9 @@ def test_runs_are_repeatable():
 
 
 def test_good_candidate_passes_and_bad_candidate_fails_for_expected_reason():
-    good = build_report(DATA, "candidate-good", "configs/gate.json")["gate"]
+    good = build_report(DATA, "candidate-good", "configs/gate.demo.json")["gate"]
     assert good["decision"] == "pass" and good["exit_code"] == 0
-    bad = build_report(DATA, "candidate-bad", "configs/gate.json")["gate"]
+    bad = build_report(DATA, "candidate-bad", "configs/gate.demo.json")["gate"]
     assert bad["decision"] == "fail"
     gates = {r["gate"] for r in bad["reasons"]}
     assert {"pass_rate", "regressions", "cost"} <= gates
@@ -86,9 +86,24 @@ def test_broken_baseline_is_setup_error_not_regression():
 
 def test_cli_exit_codes(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[1]
-    ds, pol = str(root / DATA), str(root / "configs/gate.json")
+    ds, pol = str(root / DATA), str(root / "configs/gate.demo.json")
     monkeypatch.chdir(tmp_path)  # results/ is written to cwd
     assert main(["demo", "--dataset", ds, "--policy", pol, "--candidate", "candidate-bad"]) == 1
     assert main(["demo", "--dataset", ds, "--policy", pol, "--candidate", "candidate-good"]) == 0
     assert main(["demo", "--dataset", "missing.jsonl", "--policy", pol]) == 2
     assert json.loads((tmp_path / "results" / "report.json").read_text())["gate"]["decision"] == "pass"
+
+
+def test_shipped_policy_blocks_slow_candidate_and_demo_differs_only_in_latency():
+    root = Path(__file__).resolve().parents[1]
+    strict = json.loads((root / "configs/gate.json").read_text())
+    demo = json.loads((root / "configs/gate.demo.json").read_text())
+    key = "max_p95_latency_increase_pct"
+    assert {k: v for k, v in strict.items() if k != key} == {k: v for k, v in demo.items() if k != key}
+    base = build_report(DATA, "candidate-good", str(root / "configs/gate.demo.json"))["baseline"]
+    base["summary"]["latency_p95_ms"] = 1000
+    for p95, decision in ((1400, "pass"), (1600, "fail")):
+        cand = {**base, "summary": {**base["summary"], "latency_p95_ms": p95}}
+        gate = compare(base, cand, strict)
+        assert gate["decision"] == decision
+        assert [r["gate"] for r in gate["reasons"]] == ([] if decision == "pass" else ["latency_p95"])
