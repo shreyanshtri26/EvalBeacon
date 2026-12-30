@@ -147,7 +147,7 @@ sequenceDiagram
 
 | Target | Contents | Notes |
 |---|---|---|
-| Local / CI | Full package, CLI, tests | `uv sync --extra dev`; no key needed for the demo |
+| Local / CI | Full package, CLI, tests | `uv sync --extra dev --extra audit`; no key needed for the demo |
 | Docker | FastAPI app (`src/api/main.py`) plus the OpenTelemetry Collector, Prometheus, Grafana, Jaeger, Loki and Alertmanager defined in `docker-compose.yml` | App image verified (non-root); full telemetry stack not exercised end to end |
 | Vercel | Slim bundle from `scripts/stage_vercel.py`: dashboard, eval API and sample data only (FastAPI plus the OpenTelemetry API and SDK) | Serverless filesystem is read-only, so nothing is persisted and history shows a labelled sample |
 
@@ -156,7 +156,7 @@ sequenceDiagram
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). The demo and the tests need no API key.
 
 ```bash
-uv sync --extra dev
+uv sync --extra dev --extra audit
 uv run pytest                                      # offline, no keys: 299 tests (1 skipped: real-S3, opt-in)
 uv run ruff check . && uv run mypy                 # lint and types
 uv run evalbeacon demo --candidate candidate-bad   # degraded candidate  -> exit 1

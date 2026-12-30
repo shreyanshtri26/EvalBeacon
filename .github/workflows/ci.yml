@@ -26,7 +26,7 @@ jobs:
         with:
           enable-cache: true
       - name: Install (locked, reproducible)
-        run: uv sync --extra dev --frozen
+        run: uv sync --extra dev --extra audit --frozen  # audit: the grader tests import swebench
 
       # ── static checks ──
       - name: Lint (ruff)

@@ -897,7 +897,7 @@ requires-dist = [
     { name = "opentelemetry-instrumentation-fastapi", specifier = ">=0.43b0" },
     { name = "opentelemetry-instrumentation-httpx", specifier = ">=0.43b0" },
     { name = "opentelemetry-instrumentation-requests", specifier = ">=0.43b0" },
-    { name = "opentelemetry-sdk", specifier = ">=1.21.0" },
+    { name = "opentelemetry-sdk", specifier = ">=1.21.0,<1.46" },
     { name = "opentelemetry-semantic-conventions", specifier = ">=0.43b0" },
     { name = "prometheus-client", specifier = ">=0.19.0" },
     { name = "pydantic", specifier = ">=2.0.0" },
